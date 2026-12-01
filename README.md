@@ -7,14 +7,54 @@ dengan arsitektur MVVM dan terintegrasi dengan REST API (PostgreSQL).
 <br/>
 PROGRES TUGAS AKHIR:
 <br/>
-PS D:\semester 5\MahkotaSalon> git log --oneline
-646dd06 (HEAD -> master, origin/master, origin/HEAD) Week 4 : Mengkonfigurasi Gradle.kts
-25a8e25 Week 3 : Membuat user.kt
-546a40f Merge remote-tracking branch 'origin/master'
-f98ee55 Week 2 : menambahkan folder baru untuk rancangan projek
-a724a89 Add project overview for MahkotaSalon
-0433be6 Week 2 : menambahkan data model User, SalonService, Booking, dan Payment
-026dc93 Week 1: membuat struktur folder awal MVVM
-97a3a9f Initial commit
+
+## Teknologi yang Digunakan
+
+- Android Studio
+- Kotlin
+- Gradle Kotlin DSL
+- MVVM Architecture
+- Git & GitHub
+
+## Weekly Progress
+
+### Week 1 - Inisialisasi Project
+
+- **Initial Commit** (`97a3a9f`):
+  Inisialisasi awal project Android Mahkota Salon.
+
+- **Struktur Folder MVVM** (`026dc93`):
+  Membuat struktur folder awal project menggunakan
+  arsitektur Model-View-ViewModel (MVVM).
+
+### Week 2 - Perancangan Struktur dan Data Model
+
+- **Pembuatan Data Model** (`0433be6`):
+  Menambahkan data model User, SalonService,
+  Booking, dan Payment.
+
+- **Dokumentasi Project** (`a724a89`):
+  Menambahkan deskripsi dan gambaran umum
+  project Mahkota Salon.
+
+- **Pengembangan Struktur Folder** (`f98ee55`):
+  Menambahkan folder baru untuk kebutuhan
+  rancangan project aplikasi.
+
+- **Sinkronisasi Repository** (`546a40f`):
+  Melakukan merge dengan branch origin/master.
+
+### Week 3 - Pengembangan Data Model User
+
+- **Pembuatan User.kt** (`25a8e25`):
+  Membuat file User.kt sebagai model data pengguna
+  pada aplikasi Mahkota Salon.
+
+### Week 4 - Konfigurasi Gradle
+
+- **Konfigurasi Gradle.kts** (`646dd06`):
+  Melakukan konfigurasi Gradle Kotlin DSL
+  pada project Android Mahkota Salon.
+
  <br/>
 <br/>
