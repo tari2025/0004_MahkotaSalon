@@ -1,23 +1,11 @@
 package com.example.mahkotasalon.UiSalon.screen.Riwayat
 
-package com.example.mahkotasalon.data.local
+import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
-import android.content.Context
-import android.content.SharedPreferences
-
-class TokenManager(context: Context) {
-    private val sharedPreferences: SharedPreferences =
-        context.getSharedPreferences("mahkota_prefs", Context.MODE_PRIVATE)
-
-    fun saveToken(token: String) {
-        sharedPreferences.edit().putString("TOKEN", token).apply()
-    }
-
-    fun getToken(): String? {
-        return sharedPreferences.getString("TOKEN", null)
-    }
-
-    fun clearToken() {
-        sharedPreferences.edit().clear().apply()
-    }
+class RiwayatViewModel : ViewModel() {
+    var riwayatList by mutableStateOf<List<String>>(emptyList())
+    var isLoading by mutableStateOf(false)
 }
