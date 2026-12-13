@@ -1,5 +1,6 @@
-
 package com.example.mahkotasalon.navigation
+
+import android.net.Uri
 
 sealed class Rute(val route: String) {
 
@@ -9,18 +10,43 @@ sealed class Rute(val route: String) {
 
     object Layanan : Rute("layanan")
 
-    object Keranjang : Rute("keranjang")
+    object DetailLayanan :
+        Rute("detail_layanan/{idLayanan}") {
 
-    object Jadwal : Rute("jadwal")
+        fun buatRute(idLayanan: String): String {
 
-    object DetailPemesanan : Rute("detail_pemesanan")
-
-    object Status : Rute("status/{kode}") {
-
-        fun buatRute(kode: String): String {
-            return "status/$kode"
+            return "detail_layanan/${Uri.encode(idLayanan)}"
         }
     }
 
+    object Jadwal : Rute("jadwal/{idLayanan}") {
+
+        fun buatRute(idLayanan: String): String {
+
+            return "jadwal/${Uri.encode(idLayanan)}"
+        }
+    }
+
+    object Keranjang : Rute("keranjang")
+
+    object Checkout : Rute("checkout")
+
     object Riwayat : Rute("riwayat")
+
+    object DetailPemesanan :
+        Rute("detail_pemesanan/{kode}") {
+
+        fun buatRute(kode: String): String {
+
+            return "detail_pemesanan/${Uri.encode(kode)}"
+        }
+    }
+
+    object Status : Rute("status?kode={kode}") {
+
+        fun buatRute(kode: String = ""): String {
+
+            return "status?kode=${Uri.encode(kode)}"
+        }
+    }
 }

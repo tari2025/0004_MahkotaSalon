@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ========================================== -->
+    <!-- 1. JARAK / SPACING (Padding & Margin)      -->
+    <!-- ========================================== -->
+    <dimen name="space_2dp">2dp</dimen>
+    <dimen name="space_4dp">4dp</dimen>
+    <dimen name="space_8dp">8dp</dimen>
+    <dimen name="space_12dp">12dp</dimen>
+    <dimen name="space_16dp">16dp</dimen>
+    <dimen name="space_20dp">20dp</dimen>
+    <dimen name="space_24dp">24dp</dimen>
+    <dimen name="space_32dp">32dp</dimen>
+
+    <!-- ========================================== -->
+    <!-- 2. UKURAN TEKS (Typography)                -->
+    <!-- ========================================== -->
+    <dimen name="text_10sp">10sp</dimen>
+    <dimen name="text_12sp">12sp</dimen>
+    <dimen name="text_14sp">14sp</dimen>
+    <dimen name="text_16sp">16sp</dimen>
+    <dimen name="text_18sp">18sp</dimen>
+    <dimen name="text_20sp">20sp</dimen>
+    <dimen name="text_24sp">24sp</dimen>
+    <dimen name="text_28sp">28sp</dimen>
+
+    <!-- ========================================== -->
+    <!-- 3. KOMPONEN UI (Tombol, Card, Ikon)        -->
+    <!-- ========================================== -->
+    <!-- Tinggi Standar Tombol -->
+    <dimen name="button_height">48dp</dimen>
+
+    <!-- Ukuran Sudut Membulat (Rounded Corners) -->
+    <dimen name="corner_small">8dp</dimen>
+    <dimen name="corner_medium">12dp</dimen>
+    <dimen name="corner_large">24dp</dimen>
+    <dimen name="corner_full">50dp</dimen> <!-- Untuk search bar lonjong -->
+
+    <!-- Ukuran Ikon -->
+    <dimen name="icon_small">16dp</dimen>
+    <dimen name="icon_medium">24dp</dimen>
+    <dimen name="icon_large">32dp</dimen>
+    <dimen name="icon_avatar">48dp</dimen>
+
+    <!-- ========================================== -->
+    <!-- 4. GAMBAR / FOTO                           -->
+    <!-- ========================================== -->
+    <!-- Tinggi gambar layanan di Home -->
+    <dimen name="image_card_height">180dp</dimen>
+
+    <!-- Lebar gambar layanan di list horizontal -->
+    <dimen name="image_horizontal_width">120dp</dimen>
+
+    <!-- Tinggi gambar header/cover -->
+    <dimen name="image_banner_height">200dp</dimen>
+
+    <!-- ========================================== -->
+    <!-- 5. LAYOUT LAINNYA                          -->
+    <!-- ========================================== -->
+    <!-- Lebar maksimal konten form (agar di tablet tidak terlalu lebar) -->
+    <dimen name="form_max_width">400dp</dimen>
+
+    <!-- Ketebalan garis pembatas / elevation -->
+    <dimen name="elevation_small">2dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_large">8dp</dimen>
+</resources>

@@ -10,12 +10,14 @@ import retrofit2.Response
 import retrofit2.http.*
 
 data class MessageResponse(
-    val message: String
+    val message: String = ""
 )
 
 interface ApiService {
 
+    // =========================
     // AUTH
+    // =========================
 
     @POST("api/register")
     suspend fun register(
@@ -37,7 +39,10 @@ interface ApiService {
         @Body request: RefreshRequest
     ): Response<MessageResponse>
 
+
+    // =========================
     // LAYANAN
+    // =========================
 
     @GET("api/layanan")
     suspend fun getLayanan(
@@ -49,7 +54,10 @@ interface ApiService {
         @Path("id") id: String
     ): Response<Layanan>
 
+
+    // =========================
     // JADWAL
+    // =========================
 
     @GET("api/jadwal")
     suspend fun getJadwal(
@@ -61,7 +69,10 @@ interface ApiService {
         @Path("id") id: String
     ): Response<Jadwal>
 
+
+    // =========================
     // KERANJANG
+    // =========================
 
     @GET("api/keranjang")
     suspend fun getKeranjang():
@@ -81,7 +92,10 @@ interface ApiService {
     suspend fun kosongkanKeranjang():
             Response<MessageResponse>
 
+
+    // =========================
     // PEMESANAN
+    // =========================
 
     @POST("api/pemesanan")
     suspend fun buatPemesanan(
@@ -93,15 +107,33 @@ interface ApiService {
         @Path("kode") kode: String
     ): Response<Pemesanan>
 
-    @PATCH("api/pemesanan/{kode}/batal")
-    suspend fun batalkanPemesanan(
-        @Path("kode") kode: String
+    // EDIT PEMESANAN
+    @PUT("api/pemesanan/{id}")
+    suspend fun editPemesanan(
+        @Path("id") id: String,
+        @Body request: EditPemesananRequest
     ): Response<MessageResponse>
+
+    // BATAL PEMESANAN
+    @PATCH("api/pemesanan/{id}/batal")
+    suspend fun batalkanPemesanan(
+        @Path("id") id: String
+    ): Response<MessageResponse>
+
+
+    // =========================
+    // STATUS PEMESANAN
+    // =========================
 
     @GET("api/status/{kode}")
     suspend fun getStatusPesanan(
         @Path("kode") kode: String
     ): Response<Pemesanan>
+
+
+    // =========================
+    // RIWAYAT PEMESANAN
+    // =========================
 
     @GET("api/riwayat")
     suspend fun getRiwayat():

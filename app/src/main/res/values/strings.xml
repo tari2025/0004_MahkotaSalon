@@ -1,3 +1,39 @@
 <resources>
     <string name="app_name">MahkotaSalon</string>
+
+    <!-- Auth -->
+    <string name="title_login">Masuk ke Akun Anda</string>
+    <string name="title_register">Daftar Akun Baru</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_nama">Nama Lengkap</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="text_no_account">Belum punya akun? Daftar di sini</string>
+    <string name="text_have_account">Sudah punya akun? Masuk di sini</string>
+
+    <!-- Layanan -->
+    <string name="title_layanan">Daftar Layanan</string>
+    <string name="label_harga">Rp %1$d</string>
+    <string name="btn_tambah_keranjang">Tambah ke Keranjang</string>
+
+    <!-- Keranjang -->
+    <string name="title_keranjang">Keranjang Anda</string>
+    <string name="text_total_harga">Total Harga</string>
+    <string name="btn_pesan">Buat Pesanan</string>
+    <string name="text_keranjang_kosong">Keranjang kamu masih kosong</string>
+
+    <!-- Pemesanan -->
+    <string name="title_detail_pemesanan">Detail Pesanan</string>
+    <string name="title_riwayat_pemesanan">Riwayat Pesanan</string>
+    <string name="title_status_pemesanan">Status Pesanan</string>
+    <string name="btn_batalkan_pesanan">Batalkan Pesanan</string>
+    <string name="status_menunggu">Menunggu</string>
+    <string name="status_dikonfirmasi">Dikonfirmasi</string>
+    <string name="status_selesai">Selesai</string>
+    <string name="status_dibatalkan">Dibatalkan</string>
+
+    <!-- Error Messages -->
+    <string name="error_empty_field">Kolom ini tidak boleh kosong</string>
+    <string name="error_connection">Gagal terhubung ke server. Periksa koneksi internet Anda.</string>
 </resources>

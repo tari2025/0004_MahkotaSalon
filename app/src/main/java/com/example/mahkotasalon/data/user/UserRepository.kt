@@ -1,27 +1,75 @@
 package com.example.mahkotasalon.data.user
 
 import com.example.mahkotasalon.remote.ApiClient
+import java.lang.Exception
 
 class UserRepository {
-    private val api = ApiClient.instance
 
-    // Fungsi login yang benar
-    suspend fun login(email: String, password: String): User {
-        // 1. Buat objek LoginRequest (sesuai yang diminta ApiService)
-        val request = LoginRequest(email, password)
+    private val apiService
+        get() = ApiClient.instance
 
-        // 2. Panggil API
-        val response = api.login(request)
+    suspend fun login(
+        email: String,
+        password: String
+    ): AuthResponse {
 
-        // 3. Cek balasan
-        if (response.isSuccessful) {
-            // response.body() adalah AuthResponse. Ambil data user-nya.
-            val authResponse = response.body()
+        val response = apiService.login(
+            LoginRequest(
+                email = email.trim(),
+                password = password
+            )
+        )
 
-            // Jika user ada, kembalikan. Jika tidak, lempar error.
-            return authResponse?.user ?: throw Exception("User tidak ditemukan di response")
-        } else {
-            throw Exception("Login Gagal: ${response.message()}")
+        if (!response.isSuccessful) {
+            throw Exception("Login gagal")
         }
+
+        return response.body()
+            ?: throw Exception("Respons login kosong")
+    }
+
+    suspend fun register(
+        request: RegisterRequest
+    ): AuthResponse {
+
+        val response = apiService.register(request)
+
+        if (!response.isSuccessful) {
+            throw Exception("Registrasi gagal")
+        }
+
+        return response.body()
+            ?: throw Exception("Respons registrasi kosong")
+    }
+
+    suspend fun refresh(
+        refreshToken: String
+    ): AuthResponse {
+
+        val response = apiService.refresh(
+            RefreshRequest(
+                refresh_token = refreshToken
+            )
+        )
+
+        if (!response.isSuccessful) {
+            throw Exception("Gagal memperbarui token")
+        }
+
+        return response.body()
+            ?: throw Exception("Respons token kosong")
+    }
+
+    suspend fun logout(
+        refreshToken: String
+    ): Boolean {
+
+        val response = apiService.logout(
+            RefreshRequest(
+                refresh_token = refreshToken
+            )
+        )
+
+        return response.isSuccessful
     }
 }
