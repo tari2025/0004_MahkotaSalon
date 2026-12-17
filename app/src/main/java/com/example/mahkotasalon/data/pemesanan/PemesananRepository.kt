@@ -1,7 +1,9 @@
+
 package com.example.mahkotasalon.data.pemesanan
 
 import com.example.mahkotasalon.remote.ApiService
 import com.example.mahkotasalon.utils.Validasi
+
 import retrofit2.Response
 import org.json.JSONObject
 
@@ -9,7 +11,9 @@ class PemesananRepository(
     private val apiService: ApiService
 ) {
 
-    // CHECKOUT
+    // =====================================
+    // CHECKOUT / BUAT PEMESANAN
+    // =====================================
 
     suspend fun checkout(): PemesananResponse {
 
@@ -24,47 +28,38 @@ class PemesananRepository(
                 "Respons pemesanan tidak tersedia"
             )
 
-        if (hasil.data.isEmpty()) {
-
-            throw Exception(
-                "Data hasil pemesanan tidak tersedia. " +
-                        "Periksa riwayat sebelum mencoba kembali."
-            )
+        require(hasil.data.isNotEmpty()) {
+            "Data hasil pemesanan tidak tersedia"
         }
 
-        if (
-            hasil.jumlah_pemesanan != hasil.data.size
+        require(
+            hasil.jumlah_pemesanan == hasil.data.size
         ) {
-
-            throw Exception(
-                "Respons pemesanan tidak lengkap. " +
-                        "Silakan periksa riwayat."
-            )
+            "Respons pemesanan tidak lengkap. " +
+                    "Silakan periksa riwayat pemesanan."
         }
 
-        hasil.data.forEach {
-            validasiPemesanan(it)
+        hasil.data.forEach { pemesanan ->
+            validasiPemesanan(pemesanan)
         }
 
         return hasil
     }
 
+    // =====================================
     // DETAIL PEMESANAN
+    // =====================================
 
     suspend fun getDetailPemesanan(
         kode: String
     ): Pemesanan {
 
-        require(kode.isNotBlank()) {
-            "Kode pemesanan wajib diisi"
-        }
+        val kodeBersih = kode.trim()
 
-        require(kode.length <= 20) {
-            "Kode pemesanan tidak valid"
-        }
+        validasiKode(kodeBersih)
 
         val response =
-            apiService.getDetailPemesanan(kode.trim())
+            apiService.getDetailPemesanan(kodeBersih)
 
         periksaResponse(response)
 
@@ -78,22 +73,20 @@ class PemesananRepository(
         return data
     }
 
+    // =====================================
     // STATUS PEMESANAN
+    // =====================================
 
     suspend fun getStatusPesanan(
         kode: String
     ): Pemesanan {
 
-        require(kode.isNotBlank()) {
-            "Kode pemesanan wajib diisi"
-        }
+        val kodeBersih = kode.trim()
 
-        require(kode.length <= 20) {
-            "Kode pemesanan tidak valid"
-        }
+        validasiKode(kodeBersih)
 
         val response =
-            apiService.getStatusPesanan(kode.trim())
+            apiService.getStatusPesanan(kodeBersih)
 
         periksaResponse(response)
 
@@ -107,11 +100,14 @@ class PemesananRepository(
         return data
     }
 
+    // =====================================
     // RIWAYAT PEMESANAN
+    // =====================================
 
     suspend fun getRiwayat(): List<Pemesanan> {
 
-        val response = apiService.getRiwayat()
+        val response =
+            apiService.getRiwayat()
 
         periksaResponse(response)
 
@@ -120,14 +116,16 @@ class PemesananRepository(
                 "Data riwayat tidak tersedia"
             )
 
-        data.forEach {
-            validasiPemesanan(it)
+        data.forEach { pemesanan ->
+            validasiPemesanan(pemesanan)
         }
 
         return data
     }
 
+    // =====================================
     // EDIT PEMESANAN
+    // =====================================
 
     suspend fun editPemesanan(
         pemesanan: Pemesanan,
@@ -177,11 +175,12 @@ class PemesananRepository(
 
         val response = apiService.editPemesanan(
             id = pemesanan.id_pemesanan,
-
             request = EditPemesananRequest(
                 id_jadwal = idJadwal,
                 id_layanan = daftarLayanan,
-                catatan = catatan?.trim()
+                catatan = catatan
+                    ?.trim()
+                    ?.takeIf { it.isNotBlank() }
             )
         )
 
@@ -192,7 +191,9 @@ class PemesananRepository(
             ?: "Pemesanan berhasil diperbarui"
     }
 
+    // =====================================
     // BATAL PEMESANAN
+    // =====================================
 
     suspend fun batalkanPemesanan(
         pemesanan: Pemesanan
@@ -225,7 +226,32 @@ class PemesananRepository(
             ?: "Pemesanan berhasil dibatalkan"
     }
 
+    // =====================================
+    // VALIDASI KODE PEMESANAN
+    // =====================================
+
+    private fun validasiKode(kode: String) {
+
+        require(kode.isNotBlank()) {
+            "Kode pemesanan wajib diisi"
+        }
+
+        require(kode.length <= 20) {
+            "Kode pemesanan tidak valid"
+        }
+
+        require(
+            kode.matches(
+                Regex("^[a-zA-Z0-9-]+$")
+            )
+        ) {
+            "Format kode pemesanan tidak valid"
+        }
+    }
+
+    // =====================================
     // VALIDASI DATA PEMESANAN
+    // =====================================
 
     private fun validasiPemesanan(
         pemesanan: Pemesanan
@@ -234,7 +260,7 @@ class PemesananRepository(
         require(
             Validasi.uuid(pemesanan.id_pemesanan)
         ) {
-            "ID pemesanan tidak valid"
+            "ID pemesanan tidak valid. Periksa pemetaan id_pemesanan dari API."
         }
 
         require(
@@ -275,27 +301,33 @@ class PemesananRepository(
         }
     }
 
+    // =====================================
     // VALIDASI RESPONSE API
+    // =====================================
 
     private fun periksaResponse(
         response: Response<*>
     ) {
 
-        if (response.isSuccessful) return
+        if (response.isSuccessful) {
+            return
+        }
 
         val pesanBackend = runCatching {
 
-            JSONObject(
+            val errorJson = JSONObject(
                 response.errorBody()?.string()
                     ?: "{}"
-            ).optString("message")
+            )
+
+            errorJson.optString("message")
+                .takeIf { it.isNotBlank() }
 
         }.getOrNull()
 
         val pesan = when (response.code()) {
 
             400 -> pesanBackend
-                ?.takeIf { it.isNotBlank() }
                 ?: "Data pemesanan tidak valid"
 
             401 ->
@@ -308,15 +340,17 @@ class PemesananRepository(
                 "Pemesanan tidak ditemukan"
 
             409 -> pesanBackend
-                ?.takeIf { it.isNotBlank() }
                 ?: "Jadwal tidak tersedia atau terjadi konflik"
 
             422 -> pesanBackend
-                ?.takeIf { it.isNotBlank() }
                 ?: "Data tidak memenuhi validasi"
 
-            else ->
+            500 ->
                 "Terjadi kesalahan pada server"
+
+            else ->
+                pesanBackend
+                    ?: "Terjadi kesalahan. Kode: ${response.code()}"
         }
 
         throw Exception(pesan)

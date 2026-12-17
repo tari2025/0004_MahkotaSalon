@@ -1,3 +1,4 @@
+
 package com.example.mahkotasalon.uiSalon.screen.riwayat
 
 import androidx.compose.foundation.background
@@ -19,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -28,11 +30,8 @@ private val Background = Color(0xFFFFF5F8)
 
 @Composable
 fun RiwayatScreen(
-
     onDetail: (String) -> Unit,
-
     riwayatViewModel: RiwayatViewModel = viewModel()
-
 ) {
 
     var expanded by remember {
@@ -40,37 +39,29 @@ fun RiwayatScreen(
     }
 
     val rupiah = remember {
-
         NumberFormat.getNumberInstance(
             Locale("id", "ID")
         )
     }
 
     LaunchedEffect(Unit) {
-
         riwayatViewModel.ambilRiwayat()
     }
 
     Column(
-
         modifier = Modifier
             .fillMaxSize()
             .background(Background)
             .safeDrawingPadding()
             .padding(16.dp)
-
     ) {
 
+        // HEADER
+
         Row(
-
             modifier = Modifier.fillMaxWidth(),
-
-            verticalAlignment =
-                Alignment.CenterVertically,
-
-            horizontalArrangement =
-                Arrangement.SpaceBetween
-
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
 
             Text(
@@ -81,15 +72,11 @@ fun RiwayatScreen(
             )
 
             IconButton(
-
                 onClick = {
                     riwayatViewModel.ambilRiwayat()
                 },
-
                 enabled = !riwayatViewModel.isLoading
-
             ) {
-
                 Icon(
                     Icons.Default.Refresh,
                     contentDescription = "Muat ulang",
@@ -100,35 +87,26 @@ fun RiwayatScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // PENCARIAN KODE PEMESANAN
+        // PENCARIAN
 
         OutlinedTextField(
-
             value = riwayatViewModel.pencarian,
-
             onValueChange = {
                 riwayatViewModel.ubahPencarian(it)
             },
-
             placeholder = {
                 Text("Cari kode pemesanan")
             },
-
             leadingIcon = {
-
                 Icon(
                     Icons.Default.Search,
                     contentDescription = null,
                     tint = Maroon
                 )
             },
-
             singleLine = true,
-
             shape = RoundedCornerShape(12.dp),
-
             modifier = Modifier.fillMaxWidth(),
-
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Maroon,
                 unfocusedBorderColor = Gold,
@@ -142,27 +120,19 @@ fun RiwayatScreen(
         // FILTER TANGGAL
 
         OutlinedTextField(
-
             value = riwayatViewModel.tanggal,
-
             onValueChange = {
                 riwayatViewModel.ubahTanggal(it)
             },
-
             label = {
                 Text("Tanggal pemesanan")
             },
-
             placeholder = {
                 Text("YYYY-MM-DD")
             },
-
             singleLine = true,
-
             shape = RoundedCornerShape(12.dp),
-
             modifier = Modifier.fillMaxWidth(),
-
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Maroon,
                 unfocusedBorderColor = Gold,
@@ -180,19 +150,15 @@ fun RiwayatScreen(
         ) {
 
             OutlinedButton(
-
                 onClick = {
                     expanded = true
                 },
-
                 modifier = Modifier.fillMaxWidth(),
-
                 shape = RoundedCornerShape(12.dp)
-
             ) {
 
                 Text(
-                    "Status: ${riwayatViewModel.statusDipilih}",
+                    text = "Status: ${riwayatViewModel.statusDipilih}",
                     color = Maroon,
                     modifier = Modifier.weight(1f)
                 )
@@ -205,30 +171,20 @@ fun RiwayatScreen(
             }
 
             DropdownMenu(
-
                 expanded = expanded,
-
                 onDismissRequest = {
                     expanded = false
                 }
-
             ) {
 
-                riwayatViewModel.daftarStatus.forEach {
-                        status ->
+                riwayatViewModel.daftarStatus.forEach { status ->
 
                     DropdownMenuItem(
-
                         text = {
                             Text(status)
                         },
-
                         onClick = {
-
-                            riwayatViewModel.ubahStatus(
-                                status
-                            )
-
+                            riwayatViewModel.ubahStatus(status)
                             expanded = false
                         }
                     )
@@ -236,30 +192,26 @@ fun RiwayatScreen(
             }
         }
 
-        TextButton(
+        // RESET FILTER
 
+        TextButton(
             onClick = {
                 riwayatViewModel.resetFilter()
             },
-
-            modifier = Modifier.align(
-                Alignment.End
-            )
-
+            modifier = Modifier.align(Alignment.End)
         ) {
-
             Text(
                 "Reset Filter",
                 color = Maroon
             )
         }
 
-        // PESAN ERROR
+        // ERROR
 
         if (riwayatViewModel.errorMessage.isNotBlank()) {
 
             Text(
-                riwayatViewModel.errorMessage,
+                text = riwayatViewModel.errorMessage,
                 color = Color.Red,
                 fontSize = 13.sp
             )
@@ -267,18 +219,17 @@ fun RiwayatScreen(
             Spacer(Modifier.height(8.dp))
         }
 
+        // KONTEN
+
         when {
 
             riwayatViewModel.isLoading -> {
 
                 Box(
-
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),
-
                     contentAlignment = Alignment.Center
-
                 ) {
 
                     CircularProgressIndicator(
@@ -290,17 +241,11 @@ fun RiwayatScreen(
             riwayatViewModel.daftarRiwayat.isEmpty() -> {
 
                 Column(
-
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),
-
-                    verticalArrangement =
-                        Arrangement.Center,
-
-                    horizontalAlignment =
-                        Alignment.CenterHorizontally
-
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
 
                     Icon(
@@ -325,13 +270,10 @@ fun RiwayatScreen(
                     )
 
                     TextButton(
-
                         onClick = {
                             riwayatViewModel.ambilRiwayat()
                         }
-
                     ) {
-
                         Text(
                             "Muat Ulang",
                             color = Maroon
@@ -351,59 +293,42 @@ fun RiwayatScreen(
                 Spacer(Modifier.height(10.dp))
 
                 LazyColumn(
-
                     modifier = Modifier.weight(1f),
-
-                    verticalArrangement =
-                        Arrangement.spacedBy(12.dp)
-
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
 
                     items(
-
-                        items =
-                            riwayatViewModel.daftarRiwayat,
-
+                        items = riwayatViewModel.daftarRiwayat,
                         key = {
                             it.id_pemesanan
                         }
-
                     ) { item ->
 
                         Card(
-
                             modifier = Modifier.fillMaxWidth(),
-
                             shape = RoundedCornerShape(16.dp),
-
                             colors = CardDefaults.cardColors(
                                 containerColor = Color.White
                             ),
-
                             elevation = CardDefaults.cardElevation(
                                 defaultElevation = 2.dp
                             )
-
                         ) {
 
                             Column(
                                 modifier = Modifier.padding(16.dp)
                             ) {
 
+                                // KODE DAN STATUS
+
                                 Row(
-
                                     modifier = Modifier.fillMaxWidth(),
-
-                                    horizontalArrangement =
-                                        Arrangement.SpaceBetween,
-
-                                    verticalAlignment =
-                                        Alignment.CenterVertically
-
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
 
                                     Text(
-                                        item.kode_pemesanan,
+                                        text = item.kode_pemesanan,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 16.sp,
                                         color = Maroon,
@@ -411,26 +336,19 @@ fun RiwayatScreen(
                                     )
 
                                     Surface(
-
                                         color = warnaStatusRiwayat(
                                             item.status
                                         ).copy(alpha = 0.12f),
-
                                         shape = RoundedCornerShape(8.dp)
-
                                     ) {
 
                                         Text(
-                                            item.status,
-
+                                            text = item.status,
                                             color = warnaStatusRiwayat(
                                                 item.status
                                             ),
-
                                             fontSize = 11.sp,
-
                                             fontWeight = FontWeight.Bold,
-
                                             modifier = Modifier.padding(
                                                 horizontal = 10.dp,
                                                 vertical = 6.dp
@@ -441,39 +359,85 @@ fun RiwayatScreen(
 
                                 Spacer(Modifier.height(12.dp))
 
-                                HorizontalDivider(color = Gold)
+                                HorizontalDivider(
+                                    color = Gold
+                                )
 
                                 Spacer(Modifier.height(12.dp))
 
+                                // NAMA LAYANAN
+
                                 Text(
-                                    "Tanggal: " +
+                                    text = "Layanan",
+                                    fontSize = 12.sp,
+                                    color = Color.Gray
+                                )
+
+                                Spacer(Modifier.height(4.dp))
+
+                                val namaLayanan = item.detail
+                                    .mapNotNull { detail ->
+                                        detail.nama_layanan
+                                            .takeIf { it.isNotBlank() }
+                                    }
+                                    .distinct()
+
+                                if (namaLayanan.isNotEmpty()) {
+
+                                    namaLayanan.forEach { nama ->
+
+                                        Text(
+                                            text = "• $nama",
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = Maroon,
+                                            fontSize = 15.sp
+                                        )
+                                    }
+
+                                } else {
+
+                                    Text(
+                                        text = "Informasi layanan tidak tersedia",
+                                        color = Color.Gray,
+                                        fontSize = 13.sp
+                                    )
+                                }
+
+                                Spacer(Modifier.height(10.dp))
+
+                                // TANGGAL
+
+                                Text(
+                                    text = "Tanggal: " +
                                             item.tanggal.substringBefore("T"),
                                     color = Color.DarkGray
                                 )
 
                                 Spacer(Modifier.height(4.dp))
 
+                                // JAM
+
                                 Text(
-                                    "Jam: " +
+                                    text = "Jam: " +
                                             item.jam_mulai.take(5) +
                                             " - " +
                                             item.jam_selesai.take(5),
-
                                     color = Color.DarkGray
                                 )
 
                                 Spacer(Modifier.height(12.dp))
 
+                                // TOTAL HARGA
+
                                 Text(
-                                    "Total Harga",
+                                    text = "Total Harga",
                                     fontSize = 12.sp,
                                     color = Color.Gray
                                 )
 
                                 Text(
-                                    "Rp " +
+                                    text = "Rp " +
                                             rupiah.format(item.total_harga),
-
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 20.sp,
                                     color = Maroon
@@ -481,26 +445,18 @@ fun RiwayatScreen(
 
                                 Spacer(Modifier.height(12.dp))
 
+                                // DETAIL
+
                                 Button(
-
                                     onClick = {
-
-                                        onDetail(
-                                            item.kode_pemesanan
-                                        )
+                                        onDetail(item.kode_pemesanan)
                                     },
-
-                                    enabled =
-                                        item.kode_pemesanan.isNotBlank(),
-
+                                    enabled = item.kode_pemesanan.isNotBlank(),
                                     modifier = Modifier.fillMaxWidth(),
-
                                     shape = RoundedCornerShape(10.dp),
-
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = Maroon
                                     )
-
                                 ) {
 
                                     Text("Lihat Detail")
@@ -513,6 +469,11 @@ fun RiwayatScreen(
         }
     }
 }
+
+
+// =====================================
+// WARNA STATUS
+// =====================================
 
 private fun warnaStatusRiwayat(
     status: String

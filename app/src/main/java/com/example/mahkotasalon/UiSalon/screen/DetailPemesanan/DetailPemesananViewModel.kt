@@ -83,52 +83,45 @@ class DetailPemesananViewModel : ViewModel() {
 
         errorMessage = ""
 
-        val kodeBersih = kode.trim()
+        val kodeBersih = kode.trim().uppercase()
 
-        if (!Validasi.kodePemesanan(kodeBersih)) {
-
-            errorMessage =
-                "Kode pemesanan tidak valid"
-
+        // Validasi kode pemesanan, bukan UUID
+        if (
+            kodeBersih.isBlank() ||
+            kodeBersih.length > 30 ||
+            !kodeBersih.matches(Regex("^[A-Z0-9-]+$"))
+        ) {
+            errorMessage = "Kode pemesanan tidak valid"
             return
         }
 
         kodeAktif = kodeBersih
-
         isLoading = true
 
         viewModelScope.launch {
-
             try {
-
-                val hasil =
-                    repository.getDetailPemesanan(
-                        kodeBersih
-                    )
+                val hasil = repository.getDetailPemesanan(kodeBersih)
 
                 pemesanan = hasil
+                errorMessage = ""
 
             } catch (e: CancellationException) {
-
                 throw e
 
             } catch (e: IOException) {
-
-                errorMessage =
-                    "Gagal terhubung ke server"
+                errorMessage = "Gagal terhubung ke server"
 
             } catch (e: Exception) {
-
-                errorMessage =
-                    e.message
-                        ?: "Gagal mengambil detail pemesanan"
+                errorMessage = e.message
+                    ?: "Gagal mengambil detail pemesanan"
 
             } finally {
-
                 isLoading = false
             }
         }
     }
+
+
 
     // ==================================
     // MEMBUKA HALAMAN EDIT

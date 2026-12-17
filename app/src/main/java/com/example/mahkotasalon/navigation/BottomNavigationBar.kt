@@ -1,3 +1,4 @@
+
 package com.example.mahkotasalon.navigation
 
 import androidx.compose.material.icons.Icons
@@ -12,9 +13,9 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 
 @Composable
 fun BottomNavigationBar(
-    navController: NavController
+    navController: NavController,
+    onHomeClick: () -> Unit
 ) {
-
     val maroon = Color(0xFF800035)
     val gold = Color(0xFFF5D76E)
 
@@ -25,19 +26,16 @@ fun BottomNavigationBar(
         backStackEntry?.destination?.route
 
     val menu = listOf(
-
         Triple(
             "Home",
             Rute.Layanan.route,
             Icons.Default.Home
         ),
-
         Triple(
             "Keranjang",
             Rute.Keranjang.route,
             Icons.Default.ShoppingCart
         ),
-
         Triple(
             "Riwayat",
             Rute.Riwayat.route,
@@ -48,36 +46,34 @@ fun BottomNavigationBar(
     NavigationBar(
         containerColor = Color.White
     ) {
-
         menu.forEach { item ->
 
             NavigationBarItem(
-
-                selected =
-                    currentRoute == item.second,
+                selected = currentRoute == item.second,
 
                 onClick = {
+                    when (item.second) {
 
-                    if (currentRoute != item.second) {
+                        Rute.Layanan.route -> {
+                            onHomeClick()
+                        }
 
-                        navController.navigate(
-                            item.second
-                        ) {
+                        else -> {
+                            if (currentRoute != item.second) {
+                                navController.navigate(item.second) {
+                                    popUpTo(Rute.Layanan.route) {
+                                        saveState = true
+                                    }
 
-                            popUpTo(Rute.Layanan.route) {
-
-                                saveState = true
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
                             }
-
-                            launchSingleTop = true
-
-                            restoreState = true
                         }
                     }
                 },
 
                 icon = {
-
                     Icon(
                         imageVector = item.third,
                         contentDescription = item.first
@@ -85,23 +81,16 @@ fun BottomNavigationBar(
                 },
 
                 label = {
-
                     Text(item.first)
                 },
 
-                colors =
-                    NavigationBarItemDefaults.colors(
-
-                        selectedIconColor = maroon,
-
-                        selectedTextColor = maroon,
-
-                        indicatorColor = gold,
-
-                        unselectedIconColor = Color.Gray,
-
-                        unselectedTextColor = Color.Gray
-                    )
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = maroon,
+                    selectedTextColor = maroon,
+                    indicatorColor = gold,
+                    unselectedIconColor = Color.Gray,
+                    unselectedTextColor = Color.Gray
+                )
             )
         }
     }

@@ -1,3 +1,4 @@
+
 package com.example.mahkotasalon.navigation
 
 import androidx.compose.foundation.layout.*
@@ -10,9 +11,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
+
 import com.example.mahkotasalon.data.penyimpanan.TokenDataStore
 import com.example.mahkotasalon.data.user.RefreshRequest
 import com.example.mahkotasalon.remote.ApiClient
+
 import com.example.mahkotasalon.uiSalon.screen.auth.LoginScreen
 import com.example.mahkotasalon.uiSalon.screen.auth.RegisterScreen
 import com.example.mahkotasalon.uiSalon.screen.layanan.LayananScreen
@@ -22,9 +25,11 @@ import com.example.mahkotasalon.uiSalon.screen.checkout.CheckoutScreen
 import com.example.mahkotasalon.uiSalon.screen.riwayat.RiwayatScreen
 import com.example.mahkotasalon.uiSalon.screen.status.StatusPemesananScreen
 import com.example.mahkotasalon.uiSalon.screen.detailpemesanan.DetailPemesananScreen
+
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+
 import java.util.UUID
 
 @Composable
@@ -82,7 +87,9 @@ fun AppNavigation() {
         Rute.Riwayat.route
     )
 
+    // =====================================
     // MEMERIKSA SESI LOGIN
+    // =====================================
 
     LaunchedEffect(Unit) {
 
@@ -98,7 +105,9 @@ fun AppNavigation() {
         sesiSiap = true
     }
 
+    // =====================================
     // PENGALIHAN KETIKA SESI HABIS
+    // =====================================
 
     LaunchedEffect(
         sesiSiap,
@@ -126,27 +135,35 @@ fun AppNavigation() {
         }
     }
 
+    // =====================================
     // FUNGSI KEMBALI
+    // =====================================
 
     fun kembali() {
         navController.popBackStack()
     }
 
+    // =====================================
     // FUNGSI KEMBALI KE HOME
+    // =====================================
 
     fun bukaHome() {
 
-        navController.navigate(Rute.Layanan.route) {
+        val berhasilKembali = navController.popBackStack(
+            Rute.Layanan.route,
+            inclusive = false
+        )
 
-            popUpTo(Rute.Layanan.route) {
-                inclusive = false
+        if (!berhasilKembali) {
+            navController.navigate(Rute.Layanan.route) {
+                launchSingleTop = true
             }
-
-            launchSingleTop = true
         }
     }
 
+    // =====================================
     // FUNGSI DETAIL PEMESANAN
+    // =====================================
 
     fun bukaDetailPemesanan(kode: String) {
 
@@ -159,7 +176,6 @@ fun AppNavigation() {
         } else {
 
             scope.launch {
-
                 snackbarHostState.showSnackbar(
                     "Kode pemesanan tidak valid"
                 )
@@ -167,7 +183,9 @@ fun AppNavigation() {
         }
     }
 
+    // =====================================
     // LOADING PEMERIKSAAN SESI
+    // =====================================
 
     if (!sesiSiap) {
 
@@ -184,6 +202,10 @@ fun AppNavigation() {
         return
     }
 
+    // =====================================
+    // SCAFFOLD
+    // =====================================
+
     Scaffold(
 
         snackbarHost = {
@@ -195,7 +217,10 @@ fun AppNavigation() {
             if (currentRoute in halamanBottomBar) {
 
                 BottomNavigationBar(
-                    navController = navController
+                    navController = navController,
+                    onHomeClick = {
+                        bukaHome()
+                    }
                 )
             }
         }
@@ -212,9 +237,9 @@ fun AppNavigation() {
 
         ) {
 
-            // =========================
+            // =====================================
             // LOGIN
-            // =========================
+            // =====================================
 
             composable(Rute.Login.route) {
 
@@ -243,9 +268,9 @@ fun AppNavigation() {
                 )
             }
 
-            // =========================
+            // =====================================
             // REGISTER
-            // =========================
+            // =====================================
 
             composable(Rute.Register.route) {
 
@@ -259,7 +284,6 @@ fun AppNavigation() {
                         )
 
                         scope.launch {
-
                             snackbarHostState.showSnackbar(
                                 "Registrasi berhasil. Silakan login."
                             )
@@ -272,9 +296,9 @@ fun AppNavigation() {
                 )
             }
 
-            // =========================
+            // =====================================
             // HOME / LAYANAN
-            // =========================
+            // =====================================
 
             composable(Rute.Layanan.route) {
 
@@ -291,7 +315,6 @@ fun AppNavigation() {
                         } else {
 
                             scope.launch {
-
                                 snackbarHostState.showSnackbar(
                                     "ID layanan tidak valid"
                                 )
@@ -305,16 +328,15 @@ fun AppNavigation() {
                 )
             }
 
-            // =========================
+            // =====================================
             // JADWAL
-            // =========================
+            // =====================================
 
             composable(
 
                 route = Rute.Jadwal.route,
 
                 arguments = listOf(
-
                     navArgument("idLayanan") {
                         type = NavType.StringType
                     }
@@ -362,9 +384,9 @@ fun AppNavigation() {
                 }
             }
 
-            // =========================
+            // =====================================
             // KERANJANG
-            // =========================
+            // =====================================
 
             composable(Rute.Keranjang.route) {
 
@@ -383,9 +405,9 @@ fun AppNavigation() {
                 )
             }
 
-            // =========================
+            // =====================================
             // CHECKOUT
-            // =========================
+            // =====================================
 
             composable(Rute.Checkout.route) {
 
@@ -415,9 +437,9 @@ fun AppNavigation() {
                 )
             }
 
-            // =========================
+            // =====================================
             // RIWAYAT PEMESANAN
-            // =========================
+            // =====================================
 
             composable(Rute.Riwayat.route) {
 
@@ -430,16 +452,15 @@ fun AppNavigation() {
                 )
             }
 
-            // =========================
+            // =====================================
             // DETAIL PEMESANAN
-            // =========================
+            // =====================================
 
             composable(
 
                 route = Rute.DetailPemesanan.route,
 
                 arguments = listOf(
-
                     navArgument("kode") {
                         type = NavType.StringType
                     }
@@ -473,20 +494,17 @@ fun AppNavigation() {
                 }
             }
 
-            // =========================
+            // =====================================
             // STATUS PEMESANAN
-            // =========================
+            // =====================================
 
             composable(
 
                 route = Rute.Status.route,
 
                 arguments = listOf(
-
                     navArgument("kode") {
-
                         type = NavType.StringType
-
                         defaultValue = ""
                     }
                 )
@@ -531,9 +549,9 @@ fun AppNavigation() {
         }
     }
 
-    // =========================
+    // =====================================
     // DIALOG KONFIRMASI LOGOUT
-    // =========================
+    // =====================================
 
     if (tampilDialogLogout) {
 
@@ -551,7 +569,6 @@ fun AppNavigation() {
             },
 
             text = {
-
                 Text(
                     "Apakah Anda yakin ingin keluar " +
                             "dari akun MahkotaSalon?"
@@ -656,13 +673,11 @@ fun AppNavigation() {
                 ) {
 
                     Text(
-
                         text = if (isLogout) {
                             "Memproses..."
                         } else {
                             "Keluar"
                         },
-
                         color = Color.Red
                     )
                 }
@@ -679,7 +694,6 @@ fun AppNavigation() {
                     }
 
                 ) {
-
                     Text("Batal")
                 }
             }
@@ -687,9 +701,9 @@ fun AppNavigation() {
     }
 }
 
-// =========================
+// =====================================
 // VALIDASI UUID
-// =========================
+// =====================================
 
 private fun uuidValid(id: String): Boolean {
 
@@ -705,9 +719,9 @@ private fun uuidValid(id: String): Boolean {
     }
 }
 
-// =========================
+// =====================================
 // VALIDASI KODE PEMESANAN
-// =========================
+// =====================================
 
 private fun kodeValid(kode: String): Boolean {
 
@@ -721,9 +735,9 @@ private fun kodeValid(kode: String): Boolean {
             }
 }
 
-// =========================
+// =====================================
 // HALAMAN DATA TIDAK VALID
-// =========================
+// =====================================
 
 @Composable
 private fun HalamanTidakValid(

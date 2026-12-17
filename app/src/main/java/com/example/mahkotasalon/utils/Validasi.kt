@@ -1,3 +1,4 @@
+
 package com.example.mahkotasalon.utils
 
 import android.util.Patterns
@@ -18,13 +19,10 @@ object Validasi {
         if (value.isBlank()) return false
 
         return try {
-
             UUID.fromString(value)
                 .toString()
                 .equals(value, ignoreCase = true)
-
         } catch (e: IllegalArgumentException) {
-
             false
         }
     }
@@ -181,6 +179,30 @@ object Validasi {
     }
 
     // =========================
+    // NORMALISASI TANGGAL API
+    // =========================
+
+    private fun normalisasiTanggal(value: String): String {
+
+        val input = value.trim()
+
+        // PostgreSQL DATE dapat dikirim sebagai:
+        // 2026-12-15
+        //
+        // Timestamp dapat dikirim sebagai:
+        // 2026-12-15T00:00:00.000Z
+
+        return if (
+            input.length > 10 &&
+            (input[10] == 'T' || input[10] == ' ')
+        ) {
+            input.substring(0, 10)
+        } else {
+            input
+        }
+    }
+
+    // =========================
     // KONVERSI TANGGAL DAN JAM
     // =========================
 
@@ -189,7 +211,8 @@ object Validasi {
         jam: String
     ): Long? {
 
-        val tanggalBersih = tanggal.trim()
+        val tanggalBersih =
+            normalisasiTanggal(tanggal)
 
         val jamBersih = jam.trim()
 
@@ -201,13 +224,13 @@ object Validasi {
             return null
         }
 
+        // Jika format HH:mm,
+        // tambahkan detik menjadi HH:mm:ss.
+
         val jamLengkap =
             if (jamBersih.length == 5) {
-
                 "$jamBersih:00"
-
             } else {
-
                 jamBersih
             }
 
@@ -232,7 +255,6 @@ object Validasi {
             hasil == null ||
             posisi.index != input.length
         ) {
-
             return null
         }
 
@@ -309,7 +331,6 @@ object Validasi {
         )
 
         return daftarStatus.any {
-
             it.equals(
                 value.trim(),
                 ignoreCase = true
