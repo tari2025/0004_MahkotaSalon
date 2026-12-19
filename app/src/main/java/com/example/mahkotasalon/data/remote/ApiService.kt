@@ -102,7 +102,7 @@ interface ApiService {
         @Body request: PemesananRequest
     ): Response<PemesananResponse>
 
-    @GET("api/pemesanan/{kode}")
+    @GET("api/pemesanan/kode/{kode}")
     suspend fun getDetailPemesanan(
         @Path("kode") kode: String
     ): Response<Pemesanan>
