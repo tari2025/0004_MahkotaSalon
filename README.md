@@ -58,3 +58,20 @@ PROGRES TUGAS AKHIR:
 
  <br/>
 <br/>
+
+TAMPILAN WEB MAHKOTA SALON
+ <br/>
+HALAMAN BERANDA
+ <br/>
+<img width="217" height="453" alt="{36C3088B-016A-4961-9ACF-96D4BCA897E6}" src="https://github.com/user-attachments/assets/389df5d6-644d-426a-8b2c-91d255c21101" />
+ <br/>
+HALAMAN KERANJANG
+ <br/>
+<img width="220" height="455" alt="{E4BC58DF-6A52-482F-86B1-6588E7226C66}" src="https://github.com/user-attachments/assets/02350579-3b05-4977-9a14-2e555416f6f7" />
+ <br/>
+POP UP NOTIFIKASI
+ <br/>
+<img width="208" height="451" alt="{6B446217-93CB-4463-8A5D-9637DBE33F8E}" src="https://github.com/user-attachments/assets/fed1fb0b-dc6d-445c-9a8b-858451f2bb10" />
+
+
+
