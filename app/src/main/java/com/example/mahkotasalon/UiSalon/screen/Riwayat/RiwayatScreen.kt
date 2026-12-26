@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mahkotasalon.utils.formatTanggal
 
 import java.text.NumberFormat
 import java.util.Locale
@@ -117,31 +118,7 @@ fun RiwayatScreen(
 
         Spacer(Modifier.height(10.dp))
 
-        // FILTER TANGGAL
 
-        OutlinedTextField(
-            value = riwayatViewModel.tanggal,
-            onValueChange = {
-                riwayatViewModel.ubahTanggal(it)
-            },
-            label = {
-                Text("Tanggal pemesanan")
-            },
-            placeholder = {
-                Text("YYYY-MM-DD")
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier.fillMaxWidth(),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = Maroon,
-                unfocusedBorderColor = Gold,
-                focusedContainerColor = Color.White,
-                unfocusedContainerColor = Color.White
-            )
-        )
-
-        Spacer(Modifier.height(10.dp))
 
         // FILTER STATUS
 
@@ -409,7 +386,7 @@ fun RiwayatScreen(
 
                                 Text(
                                     text = "Tanggal: " +
-                                            item.tanggal.substringBefore("T"),
+                                            formatTanggal(item.tanggal),
                                     color = Color.DarkGray
                                 )
 

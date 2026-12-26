@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mahkotasalon.utils.formatTanggal
 
+
 private val Maroon = Color(0xFF800035)
 private val Gold = Color(0xFFF5D76E)
 private val Background = Color(0xFFFFF5F8)

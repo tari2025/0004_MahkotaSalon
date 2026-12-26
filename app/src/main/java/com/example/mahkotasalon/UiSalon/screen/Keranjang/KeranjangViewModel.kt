@@ -169,7 +169,7 @@ class KeranjangViewModel : ViewModel() {
 
         if (
             daftarKeranjang.distinctBy {
-                it.id_layanan
+                it.id_layanan to it.id_jadwal
             }.size != daftarKeranjang.size
         ) {
 

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import java.text.NumberFormat
 import java.util.Locale
+import com.example.mahkotasalon.utils.formatTanggal
 
 private val Maroon = Color(0xFF800035)
 private val Gold = Color(0xFFF5D76E)
