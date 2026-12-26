@@ -169,9 +169,7 @@ TAMPILAN REGISTRASI
     <br/>
  <img width="233" height="442" alt="{8FBF4FF6-7FBF-4139-ABB2-DF3A0628A4BD}" src="https://github.com/user-attachments/assets/2e50f753-975c-4776-9127-620695304531" />
    
-<br/>
 
-TAMPILAN WEB MAHKOTA SALON
  <br/>
 HALAMAN BERANDA
  <br/>
