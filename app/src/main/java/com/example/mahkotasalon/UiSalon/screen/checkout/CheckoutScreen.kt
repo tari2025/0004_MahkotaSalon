@@ -392,7 +392,7 @@ fun CheckoutScreen(
                             Button(
 
                                 onClick = {
-                                    konfirmasi = true
+                                    checkoutViewModel.checkout()
                                 },
 
                                 enabled =
@@ -449,66 +449,5 @@ fun CheckoutScreen(
         }
     }
 
-    if (konfirmasi) {
 
-        AlertDialog(
-
-            onDismissRequest = {
-                konfirmasi = false
-            },
-
-            title = {
-
-                Text(
-                    "Konfirmasi Pemesanan",
-                    fontWeight = FontWeight.Bold,
-                    color = Maroon
-                )
-            },
-
-            text = {
-
-                Text(
-                    "Apakah Anda yakin ingin memesan " +
-                            "seluruh layanan sesuai jadwal " +
-                            "yang telah dipilih?"
-                )
-            },
-
-            confirmButton = {
-
-                Button(
-
-                    onClick = {
-
-                        konfirmasi = false
-
-                        checkoutViewModel.checkout()
-                    },
-
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Maroon
-                    )
-
-                ) {
-
-                    Text("Ya, Pesan")
-                }
-            },
-
-            dismissButton = {
-
-                TextButton(
-
-                    onClick = {
-                        konfirmasi = false
-                    }
-
-                ) {
-
-                    Text("Batal")
-                }
-            }
-        )
-    }
 }
