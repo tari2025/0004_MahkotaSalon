@@ -16,45 +16,144 @@ PROGRES TUGAS AKHIR:
 - MVVM Architecture
 - Git & GitHub
 
-## Weekly Progress
+## Progres Pengembangan Project
 
-### Week 1 - Inisialisasi Project
+### Week 1 - Inisialisasi dan Struktur Project
 
 - **Initial Commit** (`97a3a9f`):
-  Inisialisasi awal project Android Mahkota Salon.
+  Inisialisasi repository project MahkotaSalon.
 
-- **Struktur Folder MVVM** (`026dc93`):
-  Membuat struktur folder awal project menggunakan
+- **Pembuatan Struktur MVVM** (`026dc93`):
+  Membuat struktur folder awal aplikasi berdasarkan
   arsitektur Model-View-ViewModel (MVVM).
 
-### Week 2 - Perancangan Struktur dan Data Model
+### Week 2 - Perancangan Aplikasi dan Data Model
 
 - **Pembuatan Data Model** (`0433be6`):
   Menambahkan data model User, SalonService,
-  Booking, dan Payment.
+  Booking, dan Payment sebagai rancangan awal aplikasi.
 
-- **Dokumentasi Project** (`a724a89`):
-  Menambahkan deskripsi dan gambaran umum
-  project Mahkota Salon.
-
-- **Pengembangan Struktur Folder** (`f98ee55`):
+- **Penambahan Folder Rancangan Project** (`f98ee55`):
   Menambahkan folder baru untuk kebutuhan
-  rancangan project aplikasi.
-
-- **Sinkronisasi Repository** (`546a40f`):
-  Melakukan merge dengan branch origin/master.
+  rancangan dan dokumentasi project aplikasi.
 
 ### Week 3 - Pengembangan Data Model User
 
 - **Pembuatan User.kt** (`25a8e25`):
   Membuat file User.kt sebagai model data pengguna
-  pada aplikasi Mahkota Salon.
+  pada aplikasi MahkotaSalon.
 
-### Week 4 - Konfigurasi Gradle
+### Week 4 - Konfigurasi Project dan Integrasi API
 
-- **Konfigurasi Gradle.kts** (`646dd06`):
-  Melakukan konfigurasi Gradle Kotlin DSL
-  pada project Android Mahkota Salon.
+- **Konfigurasi Gradle** (`646dd06`):
+  Melakukan konfigurasi Gradle.kts untuk kebutuhan
+  pembangunan aplikasi Android.
+
+- **Konfigurasi Android Manifest** (`323c752`):
+  Menyesuaikan konfigurasi Android aplikasi.
+
+- **Konfigurasi API dan Navigasi** (`8a7ab95`):
+  Mengonfigurasi API Client, navigasi aplikasi,
+  dan API Service untuk komunikasi dengan backend.
+
+### Week 5 - Pengembangan Fitur Aplikasi
+
+- **Pengembangan User Model dan Repository** (`7f8879f`):
+  Membuat User.kt dan UserRepository untuk
+  pengelolaan data pengguna.
+
+- **Pembuatan RegisterViewModel** (`cf24300`):
+  Mengembangkan ViewModel untuk mengelola
+  proses registrasi pengguna.
+
+- **Pembuatan RegisterScreen dan Model Riwayat** (`75fcd83`):
+  Mengembangkan antarmuka registrasi dan model
+  data riwayat pemesanan.
+
+- **Pembuatan Rute Navigasi** (`5efe843`):
+  Membuat Rute.kt untuk mengatur navigasi
+  antarhalaman aplikasi.
+
+- **Pembuatan StatusPemesananScreen** (`d931ee1`):
+  Mengembangkan halaman untuk menampilkan
+  status pemesanan pelanggan.
+
+### Week 6 - Implementasi dan Penyempurnaan Aplikasi
+
+- **Konfigurasi Validasi** (`2183486`):
+  Mengatur dan merapikan fungsi validasi data
+  untuk mendukung proses penggunaan aplikasi.
+
+- **Pengembangan Tema dan Antarmuka** (`42611a5`):
+  Menambahkan tema UI dan tampilan berbagai
+  halaman aplikasi MahkotaSalon.
+
+- **Penyelesaian Implementasi Aplikasi** (`1dfb60d`):
+  Melengkapi implementasi aplikasi MahkotaSalon
+  sesuai kebutuhan project.
+
+- **Perbaikan Navigasi dan Model Pemesanan** (`9ff6db7`):
+  Memperbaiki AppNavigation, BottomNavigationBar.kt,
+  dan Pemesanan.kt.
+
+- **Perbaikan API Service** (`1e73007`):
+  Memperbaiki ApiService.kt untuk mendukung
+  komunikasi aplikasi dengan backend.
+
+- **Perbaikan Format Tanggal** (`ef72701`):
+  Menyesuaikan format tampilan tanggal agar
+  lebih mudah dipahami pengguna.
+
+- **Perbaikan Fitur Pencarian** (`20129d8`):
+  Mengembangkan pencarian riwayat pemesanan
+  berdasarkan kode pemesanan dan nama layanan.
+
+- **Perbaikan Format Tanggal Riwayat** (`4d12055`):
+  Menyesuaikan tampilan tanggal pada
+  halaman RiwayatScreen.kt.
+
+- **Perbaikan Pop-up** (`d1502fb`):
+  Melakukan penyempurnaan dialog atau pop-up
+  pada antarmuka aplikasi.
+
+- **Perbaikan Format Tanggal Checkout** (`83af24d`):
+  Menyeragamkan format tanggal pada halaman checkout.
+
+- **Penyederhanaan Konfirmasi Checkout** (`016b96f`):
+  Menghilangkan dialog konfirmasi yang berulang
+  agar proses pemesanan lebih sederhana.
+
+### Dokumentasi Project
+
+- **Penambahan Gambaran Umum Project** (`a724a89`):
+  Menambahkan deskripsi umum aplikasi MahkotaSalon
+  pada README.md.
+
+- **Pembaruan Dokumentasi Progres** (`fbee2b2`):
+  Memperbarui README.md dengan informasi
+  perkembangan project.
+
+- **Pembaruan Teknologi dan Progres** (`3bc78fa`):
+  Menambahkan informasi teknologi yang digunakan
+  dan perkembangan implementasi aplikasi.
+
+- **Pembaruan Dokumentasi Tampilan** (`541279f`):
+  Memperbarui README.md dengan dokumentasi tampilan.
+
+### Sinkronisasi Repository
+
+- **Sinkronisasi Repository** (`546a40f`):
+  Melakukan merge dengan branch origin/master
+  pada 21 November 2026.
+
+- **Sinkronisasi Repository** (`a7f5cbc`):
+  Melakukan merge dengan branch origin/master
+  pada 12 Desember 2026.
+
+- **Sinkronisasi Repository** (`8621684`):
+  Melakukan merge dengan branch origin/master
+  pada 26 Desember 2026.
+
 
  <br/>
 
