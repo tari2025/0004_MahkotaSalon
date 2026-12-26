@@ -187,7 +187,7 @@ class CheckoutViewModel : ViewModel() {
             return false
         }
 
-        // Memastikan tidak ada layanan duplikat.
+        // Memastikan tidak ada layanan duplikat
 
         if (
             daftarKeranjang
