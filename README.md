@@ -162,10 +162,9 @@ TAMPILAN REGISTRASI
  
     <br/>
 
-    <img width="225" height="445" alt="{F3419257-5FDD-4075-829A-FE402F9F9066}" src="https://github.com/user-attachments/assets/cc0aec91-0805-418b-962a-c62986706f46" />
+<img width="243" height="443" alt="{1C90C997-4194-4475-B67C-D7945AD1B5A0}" src="https://github.com/user-attachments/assets/c618eb90-33ed-4453-8926-027d3a2d49e3" />
 
-    <br/>
-
+<br/>
  TAMPILAN LOGIN
     <br/>
  <img width="233" height="442" alt="{8FBF4FF6-7FBF-4139-ABB2-DF3A0628A4BD}" src="https://github.com/user-attachments/assets/2e50f753-975c-4776-9127-620695304531" />
@@ -211,7 +210,7 @@ POP UP LOG OUT
      <br/>
 <img width="235" height="465" alt="{6B19FC3E-8ECD-454F-ABD4-BE85CE49C127}" src="https://github.com/user-attachments/assets/b08d9784-c8f0-4adb-a403-8e9a61a370e2" />
 
-      <br/>
+    
 
 
 
