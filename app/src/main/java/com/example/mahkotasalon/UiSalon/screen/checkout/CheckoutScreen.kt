@@ -39,9 +39,7 @@ fun CheckoutScreen(
 
 ) {
 
-    var konfirmasi by remember {
-        mutableStateOf(false)
-    }
+
 
     val rupiah = remember {
 
@@ -285,7 +283,7 @@ fun CheckoutScreen(
 
                                 Text(
                                     "Tanggal: " +
-                                            item.tanggal.substringBefore("T")
+                                            formatTanggal(item.tanggal)
                                 )
 
                                 Text(
