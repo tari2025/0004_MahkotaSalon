@@ -117,53 +117,32 @@ class RiwayatViewModel : ViewModel() {
 
         errorMessage = ""
 
-        val kode = pencarian.trim()
+        val kataKunci = pencarian.trim()
         val tanggalBersih = tanggal.trim()
-
-        if (kode.length > 20) {
-
-            errorMessage =
-                "Kode pemesanan maksimal 20 karakter"
-
-            daftarRiwayat = emptyList()
-
-            return
-        }
-
-        if (
-            kode.isNotEmpty() &&
-            !kode.matches(Regex("^[a-zA-Z0-9-]+$"))
-        ) {
-
-            errorMessage =
-                "Format kode pemesanan tidak valid"
-
-            daftarRiwayat = emptyList()
-
-            return
-        }
 
         if (
             tanggalBersih.isNotEmpty() &&
             !Validasi.tanggal(tanggalBersih)
         ) {
-
-            errorMessage =
-                "Gunakan format tanggal YYYY-MM-DD"
-
+            errorMessage = "Gunakan format tanggal YYYY-MM-DD"
             daftarRiwayat = emptyList()
-
             return
         }
 
         daftarRiwayat = semuaPemesanan.filter { item ->
 
-            val cocokKode =
-                kode.isBlank() ||
+            val cocokPencarian =
+                kataKunci.isBlank() ||
                         item.kode_pemesanan.contains(
-                            kode,
+                            kataKunci,
                             ignoreCase = true
-                        )
+                        ) ||
+                        item.detail.any { detail ->
+                            detail.nama_layanan.contains(
+                                kataKunci,
+                                ignoreCase = true
+                            )
+                        }
 
             val cocokTanggal =
                 tanggalBersih.isBlank() ||
@@ -177,9 +156,7 @@ class RiwayatViewModel : ViewModel() {
                             ignoreCase = true
                         )
 
-            cocokKode &&
-                    cocokTanggal &&
-                    cocokStatus
+            cocokPencarian && cocokTanggal && cocokStatus
 
         }.sortedByDescending {
             it.created_at.orEmpty()

@@ -95,7 +95,7 @@ fun RiwayatScreen(
                 riwayatViewModel.ubahPencarian(it)
             },
             placeholder = {
-                Text("Cari kode pemesanan")
+                Text("Cari kode atau nama layanan")
             },
             leadingIcon = {
                 Icon(
