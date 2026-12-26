@@ -160,7 +160,7 @@ PROGRES TUGAS AKHIR:
 
 TAMPILAN REGISTRASI
  
-    <br/>
+    
 
 <img width="243" height="443" alt="{1C90C997-4194-4475-B67C-D7945AD1B5A0}" src="https://github.com/user-attachments/assets/c618eb90-33ed-4453-8926-027d3a2d49e3" />
 
@@ -205,7 +205,7 @@ tampilan keranjang lebih dari 1
    <br/>
 <img width="239" height="454" alt="{059C1616-9DD6-42F3-9C4B-89F77B9091E3}" src="https://github.com/user-attachments/assets/edcf3766-e5f5-4844-9784-a279de9b6882" />
 
-    <br/>
+    
 POP UP LOG OUT
      <br/>
 <img width="235" height="465" alt="{6B19FC3E-8ECD-454F-ABD4-BE85CE49C127}" src="https://github.com/user-attachments/assets/b08d9784-c8f0-4adb-a403-8e9a61a370e2" />
