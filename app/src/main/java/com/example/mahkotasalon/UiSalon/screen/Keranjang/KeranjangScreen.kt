@@ -576,10 +576,8 @@ private fun CardKeranjang(
 
                 Text(
                     text = "Tanggal: " +
-                            item.tanggal.substringBefore("T"),
-
+                            formatTanggalKeranjang(item.tanggal),
                     fontSize = 12.sp,
-
                     color = Color.DarkGray
                 )
 
@@ -653,5 +651,17 @@ private fun gambarKeranjang(
 
         else ->
             R.drawable.logosalon
+    }
+}
+
+private fun formatTanggalKeranjang(tanggal: String): String {
+    return try {
+        val bagian = tanggal.substringBefore("T").split("-")
+
+        if (bagian.size != 3) return tanggal
+
+        "${bagian[2]}-${bagian[1]}-${bagian[0]}"
+    } catch (e: Exception) {
+        tanggal
     }
 }
